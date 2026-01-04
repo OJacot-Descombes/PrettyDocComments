@@ -5,13 +5,17 @@ namespace PrettyDocComments.CustomOptions.Design;
 
 internal class FontFamilyListBox : ListBox
 {
+    private const string ExampleText = "Abc 123";
+
+    private readonly int _minItemHeight;
+
     public FontFamilyListBox()
     {
         IntegralHeight = false;
         SelectionMode = SelectionMode.One;
-        ItemHeight = Math.Max(ItemHeight, 18);
+        _minItemHeight = Math.Max(ItemHeight, 18);
         Height = 16 * ItemHeight + 3;
-        DrawMode = DrawMode.OwnerDrawFixed;
+        DrawMode = DrawMode.OwnerDrawVariable;
     }
 
     public void Fill(string selectedValue)
@@ -24,20 +28,26 @@ internal class FontFamilyListBox : ListBox
         }
     }
 
+    protected override void OnMeasureItem(MeasureItemEventArgs e)
+    {
+        string fontFamilyName = (string)Items[e.Index];
+        using var exampleFont = new Font(fontFamilyName, 12);
+        float exampleHeight = e.Graphics.MeasureString(ExampleText, exampleFont).Height;
+        e.ItemHeight = Math.Max(_minItemHeight, (int)exampleHeight);
+    }
+
     protected override void OnDrawItem(DrawItemEventArgs e)
     {
-        const string ExampleText = "Abc 123";
-
         string fontFamilyName = (string)Items[e.Index];
-        using var itemFont = new Font(fontFamilyName, 12);
+        using var exampleFont = new Font(fontFamilyName, 12);
         using var brush = new SolidBrush(e.ForeColor);
         e.DrawBackground();
-        e.Graphics.DrawString(itemFont.Name, Font, brush, e.Bounds.X, e.Bounds.Y);
+        e.Graphics.DrawString(exampleFont.Name, Font, brush, e.Bounds.X, e.Bounds.Y);
 
-        float textWidth = e.Graphics.MeasureString(itemFont.Name, Font).Width;
-        float exampleWidth = e.Graphics.MeasureString(ExampleText, itemFont).Width;
+        float textWidth = e.Graphics.MeasureString(exampleFont.Name, Font).Width;
+        float exampleWidth = e.Graphics.MeasureString(ExampleText, exampleFont).Width;
         if (textWidth + exampleWidth + 3 < e.Bounds.Width) {
-            e.Graphics.DrawString(ExampleText, itemFont, brush, e.Bounds.Right - exampleWidth - 1, e.Bounds.Y);
+            e.Graphics.DrawString(ExampleText, exampleFont, brush, e.Bounds.Right - exampleWidth - 1, e.Bounds.Y);
         }
         e.DrawFocusRectangle();
     }
