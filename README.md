@@ -71,14 +71,6 @@ Three settings control the width of the prettified comments:
 
 ## Advanced
 
-### Compensate Line Height Rounding (experimental)
-This option is enabled by default. It compensates for the rounding of the line height by Visual Studio.
-
-Explanation: this extension expands or shrinks the line heights of the doc comments underneath the prettified comments
-to make them fit the prettified comment height. However, Visual Studio rounds the line heights using an unknown algorithm, which can lead to a slight truncation of the comments. This option compensates for this rounding by using a heuristic.
-In a first render pass, the deviation from the estimated height is measured and in a second pass the line heights are adjusted to compensate for this deviation. This can lead to a slight movement of the comment heights.
-If this bothers you, you can disable this option.
-
 ### Shink Empty Lines extension
 If you have also installed and enabled the **Shrink Empty Lines** extensions from the Microsoft Productivity Power Tools, it might interfere with this extension as both are changing the line heights. This can be avoided by disabling 
 *Tools -> Options -> Productivity Power Tools -> General -> <u>Compress lines that do not have any alphanumeric characters</u>*. You can leave the other option *<u>Compress blank lines</u>* enabled.<br/>
