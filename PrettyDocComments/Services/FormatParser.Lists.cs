@@ -22,14 +22,14 @@ internal sealed partial class FormatParser
 
         _listLevel++;
         (string bullet, string numberType) = (listTag, type) switch {
-            ("list", "number") => (Nul, "1"),
-            ("list", "table") => ("", Nul),
-            ("list", "bullet") => ("●", Nul),
-            ("ul", "disk") => ("●", Nul),
-            ("ul", "square") => ("■", Nul),
-            ("ul", "circle") => ("○", Nul),
-            ("ol", null) => (Nul, "1"),
-            ("ol", _) => (Nul, type),
+            ("_list_", "number") => (Nul, "1"),
+            ("_list_", "table") => ("", Nul),
+            ("_list_", "bullet") => ("●", Nul),
+            ("_list_", "disc") => ("●", Nul), // ul
+            ("_list_", "square") => ("■", Nul), // ul
+            ("_list_", "circle") => ("○", Nul), // ul
+            ("_list_", null) => ("●", Nul), // ol
+            ("_list_", _) => (Nul, type), // ol
             _ => (Nul, Nul)
         };
         int number = 1;

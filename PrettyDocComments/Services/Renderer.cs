@@ -52,7 +52,7 @@ internal sealed class Renderer
                     dc.PushTransform(new TranslateTransform(0, topPadding));
                 }
 
-                if (Options.CompensateLineHeight && comment.NumberOfLines > 1) {
+                if (comment.NumberOfLines > 1) {
                     double diff = comment.Data.CalculatedHeight - height;
                     if (diff is < -2.0 or > 1.0) {
                         const double Damping = 0.99;

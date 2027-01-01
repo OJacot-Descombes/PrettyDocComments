@@ -80,3 +80,9 @@ class ParameterAlignment
     {
     }
 }
+
+class SingleLinecomments
+{
+    /// Abc 123
+    public void LineCollapsesButShouldNot() { }
+}

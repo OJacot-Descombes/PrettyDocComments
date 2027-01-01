@@ -84,7 +84,7 @@ internal sealed class LineTransformSource : ILineTransformSource
             return new LineTransform(1.0);
         }
         if (!comment.ContainsCaretOrSelStartOrEnd(_view) && !IsLineCollapsed(line)) {
-            if (Options.CompensateLineHeight && line.Start.GetContainingLineNumber() == comment.LastLineNumber) {
+            if (line.Start.GetContainingLineNumber() == comment.LastLineNumber) {
                 return new LineTransform(comment.Data.LastLineVerticalScale);
             } else {
                 return new LineTransform(comment.Data.VerticalScale);

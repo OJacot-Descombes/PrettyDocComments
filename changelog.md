@@ -1,4 +1,8 @@
 # Changelog
+- **0.7** - 2027-01-01
+    - Fixed: Lists now support different bullet characters (bullet, disc, square, circle) and numbered lists of
+      different types (1, a, A, i, I).
+    - The experimental option "Compensate line height roundings" was removed and is now enabled by default.
 - **0.6** - 2025-11-18
     - Added command and option to enable or disable the Pretty Doc Comments
     - Eliminated color bleeding in rendered text.
